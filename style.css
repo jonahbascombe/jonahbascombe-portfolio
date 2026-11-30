@@ -405,6 +405,13 @@ p { margin: 0; }
 
 .project-desc p + p { margin-top: 1rem; }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

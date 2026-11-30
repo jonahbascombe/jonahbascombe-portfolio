@@ -127,6 +127,11 @@ function initProjectPage() {
       ${p.summary.map((t) => `<p>${escapeHTML(t)}</p>`).join("")}
     </div>
 
+    ${p.links?.length ? `
+    <div class="project-links">
+      ${p.links.map((l) => `<a class="btn" href="${escapeHTML(l.url)}" target="_blank" rel="noopener">${escapeHTML(l.label)} ↗</a>`).join("")}
+    </div>` : ""}
+
     <div class="gallery">
       ${p.images.map((item, i) => renderMedia(item, i, p)).join("")}
     </div>

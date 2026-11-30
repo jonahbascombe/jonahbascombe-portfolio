@@ -9,8 +9,9 @@
     id        – short unique name, used in the URL (project.html?id=...)
     title     – project name
     year      – year finished
-    category  – one of: Modeling, Rendering, Texturing, Simulation, Virtual Production
+    category  – one of: Modeling, Rendering, Texturing, Simulation, Virtual Production, Tools
                 (the filter buttons on the home page are built from these)
+    links     – optional buttons, e.g. [{ label: "GitHub", url: "https://github.com/..." }]
     role      – what you did (e.g. "Modeling, Texturing, Lighting")
     tools     – software used
     cover     – still image shown in the grid on the home page
@@ -111,6 +112,27 @@ const PROJECTS = [
       { type: "video", src: "assets/placeholder/demo-loop.mp4", poster: "assets/placeholder/demo-loop.jpg", alt: "LED volume — behind the scenes", wide: true },
       { src: "assets/placeholder/p4.svg", alt: "LED volume — in-camera frame" },
       { src: "assets/placeholder/p1.svg", alt: "LED volume — Unreal scene" },
+    ],
+  },
+  {
+    id: "demo-tool",
+    title: "Blender Add-on",
+    year: 2026,
+    category: "Tools",
+    role: "Tool design, Python",
+    tools: "Blender Python API",
+    cover: "assets/placeholder/p5.svg",
+    summary: [
+      "Placeholder — a Blender tool: what problem it solves, who it's for, and how much time it saves.",
+      "Show it in action with a short screen-recording loop, then a screenshot of the UI panel.",
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/jonahbascombe" },
+    ],
+    images: [
+      { type: "video", src: "assets/placeholder/demo-loop.mp4", poster: "assets/placeholder/demo-loop.jpg", alt: "Add-on in use", wide: true },
+      { src: "assets/placeholder/p5.svg", alt: "Add-on — UI panel" },
+      { src: "assets/placeholder/p2.svg", alt: "Add-on — before / after" },
     ],
   },
   {
