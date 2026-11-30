@@ -4,33 +4,122 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jonah Bascombe — 3D Artist</title>
-  <style>
-    body {
-      margin: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      background: #111;
-      color: #f5f5f5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      text-align: center;
-    }
-    h1 {
-      font-size: 2rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    p {
-      color: #888;
-      margin-top: 0.5rem;
-    }
-  </style>
+  <meta name="description" content="Portfolio of Jonah Bascombe, 3D artist — environments, characters, products and motion.">
+  <meta property="og:title" content="Jonah Bascombe — 3D Artist">
+  <meta property="og:description" content="Environments, characters, products and motion.">
+  <meta property="og:image" content="assets/placeholder/hero.svg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div>
-    <h1>Jonah Bascombe</h1>
-    <p>It's live. Portfolio coming soon.</p>
-  </div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="#top">Jonah Bascombe <span>/ 3D</span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero: swap the image for your best render, or use a looping video:
+         <video src="assets/hero.mp4" autoplay muted loop playsinline poster="assets/hero.jpg"></video> -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="assets/placeholder/hero.svg" alt="" fetchpriority="high">
+      </div>
+      <div class="container">
+        <p class="eyebrow reveal">3D Artist</p>
+        <h1 class="reveal">Worlds, objects &amp; characters.</h1>
+        <p class="lede reveal">I'm Jonah — a 3D artist making environments, characters and product visuals. Placeholder tagline: say what you make and who you make it for.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#work">View work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Projects</h2>
+          </div>
+          <div class="filters" id="filters" aria-label="Filter projects"></div>
+        </div>
+        <!-- Filled in from projects.js -->
+        <div class="work-grid" id="work-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about-photo reveal">
+          <img src="assets/placeholder/portrait.svg" alt="Portrait of Jonah Bascombe" loading="lazy">
+        </div>
+        <div class="about-body reveal">
+          <p class="eyebrow">About</p>
+          <h2>Hi, I'm Jonah.</h2>
+          <p>Placeholder bio — a few sentences about who you are, how you got into 3D, and the kind of work you love making.</p>
+          <p>Mention where you're based, what you're studying or where you've worked, and what kind of projects or roles you're looking for.</p>
+
+          <div class="skills">
+            <div>
+              <p class="eyebrow">Disciplines</p>
+              <ul>
+                <li>Modeling &amp; sculpting</li>
+                <li>Texturing &amp; lookdev</li>
+                <li>Lighting &amp; rendering</li>
+                <li>Environment art</li>
+              </ul>
+            </div>
+            <div>
+              <p class="eyebrow">Tools</p>
+              <ul>
+                <li>Blender</li>
+                <li>Substance Painter</li>
+                <li>ZBrush</li>
+                <li>Unreal Engine</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's make something.</h2>
+        <!-- Replace with your real email -->
+        <a class="email" href="mailto:hello@jonahbascombe.com">hello@jonahbascombe.com</a>
+        <div class="socials">
+          <!-- Replace # with your profile links -->
+          <a class="btn" href="#" target="_blank" rel="noopener">ArtStation</a>
+          <a class="btn" href="#" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year"></span> Jonah Bascombe</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
