@@ -3,124 +3,131 @@
   YOUR PROJECTS
   ============================================================
   This is the only file you need to edit to add or change work.
+  Order in this list = order on the site.
 
   For each project:
-    id          – short unique name, used in the URL (project.html?id=...)
-    title       – project name
-    year        – year finished
-    category    – used by the filter buttons on the home page
-    role        – what you did (e.g. "Modeling, Texturing, Lighting")
-    tools       – software used
-    cover       – image shown in the grid on the home page
-    summary     – one or two paragraphs (array of strings) for the project page
-    images      – gallery images; add `wide: true` to make one span full width
+    id        – short unique name, used in the URL (project.html?id=...)
+    title     – project name
+    year      – year finished
+    category  – one of: Modeling, Rendering, Texturing, Simulation, Virtual Production
+                (the filter buttons on the home page are built from these)
+    role      – what you did (e.g. "Modeling, Texturing, Lighting")
+    tools     – software used
+    cover     – still image shown in the grid on the home page
+    summary   – one or more paragraphs (array of strings)
+    images    – the gallery. Each item is one of:
 
-  Put your images in assets/projects/<id>/ and point the paths at them.
-  Order in this list = order on the site.
+      { src: "x.jpg", alt: "..." }                                   image (click to enlarge)
+      { type: "video", src: "x.mp4", poster: "x.jpg" }               silent autoplay loop
+      { type: "model", src: "x.glb", ios: "x.usdz", poster: "x.jpg" } 3D viewer + "View in AR"
+      { type: "embed", url: "https://youtu.be/..." }                 YouTube / Vimeo player
+
+    Add `wide: true` to any item to make it span the full width.
+
+  Put each project's files in assets/projects/<id>/ and point the paths at them.
 */
 
 const PROJECTS = [
   {
-    id: "neon-alley",
-    title: "Neon Alley",
+    id: "demo-model",
+    title: "Hard-surface Prop",
     year: 2026,
-    category: "Environment",
-    role: "Modeling, Texturing, Lighting",
-    tools: "Blender, Substance Painter",
-    cover: "assets/placeholder/p1.svg",
-    summary: [
-      "A rain-soaked back alley lit by signage and a single flickering streetlight. The goal was to tell a story through wear and light alone.",
-      "Placeholder text — replace with a short write-up about your process, references, and what you learned.",
-    ],
-    images: [
-      { src: "assets/placeholder/p1.svg", alt: "Neon Alley — main render", wide: true },
-      { src: "assets/placeholder/p2.svg", alt: "Neon Alley — detail" },
-      { src: "assets/placeholder/p3.svg", alt: "Neon Alley — clay render" },
-    ],
-  },
-  {
-    id: "field-recorder",
-    title: "Field Recorder",
-    year: 2026,
-    category: "Product",
-    role: "Hard-surface Modeling, Lookdev",
-    tools: "Blender, Substance Painter",
+    category: "Modeling",
+    role: "Modeling, UVs",
+    tools: "Blender",
     cover: "assets/placeholder/p2.svg",
     summary: [
-      "A hard-surface study of a portable audio recorder, built for clean topology and close-up product shots.",
+      "Placeholder — shows a real-time 3D model. Drag to orbit; on iPhone/iPad or Android the “View in AR” button places it in your room.",
     ],
     images: [
-      { src: "assets/placeholder/p2.svg", alt: "Field Recorder — hero shot", wide: true },
-      { src: "assets/placeholder/p4.svg", alt: "Field Recorder — wireframe" },
-      { src: "assets/placeholder/p5.svg", alt: "Field Recorder — exploded view" },
+      { type: "model", src: "assets/placeholder/demo.glb", alt: "Hard-surface prop — 3D model", wide: true },
+      { src: "assets/placeholder/p2.svg", alt: "Hard-surface prop — render" },
+      { src: "assets/placeholder/p4.svg", alt: "Hard-surface prop — wireframe" },
     ],
   },
   {
-    id: "moss-guardian",
-    title: "Moss Guardian",
-    year: 2025,
-    category: "Character",
-    role: "Sculpting, Retopology, Texturing",
-    tools: "ZBrush, Blender, Substance Painter",
-    cover: "assets/placeholder/p3.svg",
-    summary: [
-      "A stylized forest creature, sculpted from a 2D concept and taken through to a game-ready mesh.",
-    ],
-    images: [
-      { src: "assets/placeholder/p3.svg", alt: "Moss Guardian — beauty render", wide: true },
-      { src: "assets/placeholder/p6.svg", alt: "Moss Guardian — sculpt" },
-      { src: "assets/placeholder/p1.svg", alt: "Moss Guardian — topology" },
-    ],
-  },
-  {
-    id: "desert-outpost",
-    title: "Desert Outpost",
-    year: 2025,
-    category: "Environment",
-    role: "Environment Art, Lighting",
-    tools: "Blender, Unreal Engine",
-    cover: "assets/placeholder/p4.svg",
-    summary: [
-      "A modular outpost kit assembled into a late-afternoon scene in Unreal Engine.",
-    ],
-    images: [
-      { src: "assets/placeholder/p4.svg", alt: "Desert Outpost — wide shot", wide: true },
-      { src: "assets/placeholder/p5.svg", alt: "Desert Outpost — modular kit" },
-      { src: "assets/placeholder/p2.svg", alt: "Desert Outpost — detail" },
-    ],
-  },
-  {
-    id: "loop-study",
-    title: "Loop Study",
-    year: 2025,
-    category: "Motion",
-    role: "Animation, Simulation, Rendering",
-    tools: "Blender (Geometry Nodes)",
-    cover: "assets/placeholder/p5.svg",
-    summary: [
-      "A series of seamless procedural loops exploring geometry nodes and simulation.",
-    ],
-    images: [
-      { src: "assets/placeholder/p5.svg", alt: "Loop Study — frame 1", wide: true },
-      { src: "assets/placeholder/p6.svg", alt: "Loop Study — frame 2" },
-      { src: "assets/placeholder/p3.svg", alt: "Loop Study — frame 3" },
-    ],
-  },
-  {
-    id: "ceramics",
-    title: "Ceramics",
-    year: 2024,
-    category: "Product",
-    role: "Modeling, Shading, Lighting",
+    id: "demo-render",
+    title: "Night Scene",
+    year: 2026,
+    category: "Rendering",
+    role: "Lighting, Rendering",
     tools: "Blender, Cycles",
+    cover: "assets/placeholder/p1.svg",
+    summary: [
+      "Placeholder — a render-focused project: big stills, a detail shot, and a clay pass.",
+    ],
+    images: [
+      { src: "assets/placeholder/p1.svg", alt: "Night scene — main render", wide: true },
+      { src: "assets/placeholder/p3.svg", alt: "Night scene — detail" },
+      { src: "assets/placeholder/p6.svg", alt: "Night scene — clay render" },
+    ],
+  },
+  {
+    id: "demo-texturing",
+    title: "Material Study",
+    year: 2025,
+    category: "Texturing",
+    role: "Texturing, Lookdev",
+    tools: "Substance Painter",
     cover: "assets/placeholder/p6.svg",
     summary: [
-      "A still-life series focused on material accuracy — glazes, subsurface scattering and soft studio light.",
+      "Placeholder — texturing work: final look, texture sheets / maps, and before-and-after.",
     ],
     images: [
-      { src: "assets/placeholder/p6.svg", alt: "Ceramics — still life", wide: true },
-      { src: "assets/placeholder/p1.svg", alt: "Ceramics — detail" },
-      { src: "assets/placeholder/p4.svg", alt: "Ceramics — material test" },
+      { src: "assets/placeholder/p6.svg", alt: "Material study — final", wide: true },
+      { src: "assets/placeholder/p4.svg", alt: "Material study — base color map" },
+      { src: "assets/placeholder/p2.svg", alt: "Material study — roughness map" },
+    ],
+  },
+  {
+    id: "demo-simulation",
+    title: "Fluid Loop",
+    year: 2025,
+    category: "Simulation",
+    role: "Simulation, Rendering",
+    tools: "Blender",
+    cover: "assets/placeholder/p5.svg",
+    summary: [
+      "Placeholder — simulation work shown as a silent looping video.",
+    ],
+    images: [
+      { type: "video", src: "assets/placeholder/demo-loop.mp4", poster: "assets/placeholder/demo-loop.jpg", alt: "Fluid loop", wide: true },
+      { src: "assets/placeholder/p5.svg", alt: "Fluid loop — still" },
+      { src: "assets/placeholder/p3.svg", alt: "Fluid loop — setup" },
+    ],
+  },
+  {
+    id: "demo-vp",
+    title: "LED Volume Shoot",
+    year: 2025,
+    category: "Virtual Production",
+    role: "Environment, Unreal Operator",
+    tools: "Unreal Engine",
+    cover: "assets/placeholder/p4.svg",
+    summary: [
+      "Placeholder — virtual production: behind-the-scenes loop plus in-camera stills. A longer reel would go in as a YouTube/Vimeo embed.",
+    ],
+    images: [
+      { type: "video", src: "assets/placeholder/demo-loop.mp4", poster: "assets/placeholder/demo-loop.jpg", alt: "LED volume — behind the scenes", wide: true },
+      { src: "assets/placeholder/p4.svg", alt: "LED volume — in-camera frame" },
+      { src: "assets/placeholder/p1.svg", alt: "LED volume — Unreal scene" },
+    ],
+  },
+  {
+    id: "demo-character",
+    title: "Creature Sculpt",
+    year: 2024,
+    category: "Modeling",
+    role: "Sculpting, Retopology",
+    tools: "ZBrush, Blender",
+    cover: "assets/placeholder/p3.svg",
+    summary: [
+      "Placeholder — a second modeling project, image-only.",
+    ],
+    images: [
+      { src: "assets/placeholder/p3.svg", alt: "Creature — beauty render", wide: true },
+      { src: "assets/placeholder/p6.svg", alt: "Creature — sculpt" },
+      { src: "assets/placeholder/p1.svg", alt: "Creature — topology" },
     ],
   },
 ];

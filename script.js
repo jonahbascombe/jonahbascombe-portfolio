@@ -128,14 +128,7 @@ function initProjectPage() {
     </div>
 
     <div class="gallery">
-      ${p.images
-        .map(
-          (img, i) => `
-        <figure class="reveal${img.wide ? " wide" : ""}" data-index="${i}">
-          <img src="${escapeHTML(img.src)}" alt="${escapeHTML(img.alt || p.title)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async">
-        </figure>`
-        )
-        .join("")}
+      ${p.images.map((item, i) => renderMedia(item, i, p)).join("")}
     </div>
 
     <nav class="project-nav" aria-label="More projects">
@@ -143,7 +136,79 @@ function initProjectPage() {
       <a href="project.html?id=${encodeURIComponent(next.id)}"><span class="eyebrow">Next →</span><strong>${escapeHTML(next.title)}</strong></a>
     </nav>`;
 
-  initLightbox(root.querySelectorAll(".gallery img"));
+  if (p.images.some((item) => item.type === "model")) loadModelViewer();
+  initLightbox(root.querySelectorAll(".gallery .media-image img"));
+}
+
+/* ---------- Gallery media: image, video, 3D model, YouTube/Vimeo embed ---------- */
+
+function renderMedia(item, i, p) {
+  const type = item.type || "image";
+  const alt = escapeHTML(item.alt || p.title);
+  const cls = `reveal media-${type}${item.wide ? " wide" : ""}`;
+
+  if (type === "video") {
+    return `
+      <figure class="${cls}">
+        <video src="${escapeHTML(item.src)}"${item.poster ? ` poster="${escapeHTML(item.poster)}"` : ""}
+          autoplay muted loop playsinline preload="metadata" aria-label="${alt}"></video>
+      </figure>`;
+  }
+
+  if (type === "model") {
+    return `
+      <figure class="${cls}">
+        <model-viewer src="${escapeHTML(item.src)}"${item.ios ? ` ios-src="${escapeHTML(item.ios)}"` : ""}${item.poster ? ` poster="${escapeHTML(item.poster)}"` : ""}
+          alt="${alt}" camera-controls auto-rotate touch-action="pan-y" shadow-intensity="1"
+          ar ar-modes="webxr scene-viewer quick-look" loading="lazy">
+          <button slot="ar-button" class="btn ar-btn">View in AR</button>
+        </model-viewer>
+        <figcaption class="model-hint">Drag to rotate · scroll to zoom</figcaption>
+      </figure>`;
+  }
+
+  if (type === "embed") {
+    const src = toEmbedURL(item.url);
+    if (!src) return "";
+    return `
+      <figure class="${cls}">
+        <iframe src="${escapeHTML(src)}" title="${alt}" loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </figure>`;
+  }
+
+  return `
+    <figure class="${cls}">
+      <img src="${escapeHTML(item.src)}" alt="${alt}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async">
+    </figure>`;
+}
+
+/* Turn a normal YouTube or Vimeo link into its embeddable player URL. */
+function toEmbedURL(url) {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, "");
+    if (host === "youtu.be") return `https://www.youtube-nocookie.com/embed/${u.pathname.slice(1)}`;
+    if (host.endsWith("youtube.com")) {
+      const id = u.searchParams.get("v") || u.pathname.split("/").filter(Boolean).pop();
+      return `https://www.youtube-nocookie.com/embed/${id}`;
+    }
+    if (host.endsWith("vimeo.com")) {
+      const id = u.pathname.split("/").filter(Boolean).find((s) => /^\d+$/.test(s));
+      return id ? `https://player.vimeo.com/video/${id}` : null;
+    }
+  } catch {}
+  return null;
+}
+
+/* Google's <model-viewer> — only loaded on pages that actually show a 3D model. */
+function loadModelViewer() {
+  if (customElements.get("model-viewer") || document.getElementById("model-viewer-lib")) return;
+  const s = document.createElement("script");
+  s.id = "model-viewer-lib";
+  s.type = "module";
+  s.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js";
+  document.head.appendChild(s);
 }
 
 /* ---------- Lightbox for gallery images ---------- */
